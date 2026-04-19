@@ -19,9 +19,9 @@ const uploadsDir = path.resolve(__dirname, "uploads");
 // middleware
 app.use(cors());
 app.use(express.json());
-app.use("/uploads", express.static(uploadsDir));
-
-// test route
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});// test route
 app.get("/", (req, res) => {
   res.send("API running");
 });
@@ -34,16 +34,15 @@ app.use("/api/order", orderRoutes);
 app.use("/images", express.static("images"));
 
 // MongoDB connection
-const mongoUri = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/agriculture_shop";
-mongoose
+const mongoUri = process.env.MONGO_URI;
   .connect(mongoUri)
   .then(() => console.log("MongoDB Connected Successfully"))
   .catch((err) => console.log("MongoDB Connection Failed:", err.message));
 
 // port
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 10000;
 
 // server start
 app.listen(PORT, () => {
-  console.log(`Server started on http://localhost:${PORT}`);
+  console.log(`Server started on port ${PORT}`);
 });
